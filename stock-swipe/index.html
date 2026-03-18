@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>StockSwipe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="profile-icon">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            <div class="logo">
+                <span class="logo-text">Stock</span><span class="logo-highlight">Swipe</span>
+            </div>
+            <div class="matches-icon" id="viewMatchesBtn">
+                <i class="fa-solid fa-briefcase"></i>
+                <span class="badge" id="matchBadge">0</span>
+            </div>
+        </header>
+
+        <!-- Main Swiping Area -->
+        <main class="swipe-area">
+            <div id="cardContainer" class="card-container">
+                <!-- Loading State initially -->
+                <div class="loading-state" id="loadingState">
+                    <div class="spinner"></div>
+                    <p>Finding hot stocks in your area...</p>
+                </div>
+                <!-- Cards will be injected here by app.js -->
+            </div>
+            
+            <!-- Contextual overlays (Nope/Like) hidden by default -->
+            <div class="action-overlay nope-overlay" id="nopeOverlay">PASS</div>
+            <div class="action-overlay like-overlay" id="likeOverlay">BUY</div>
+        </main>
+
+        <!-- Controls (Buttons mapping to swipes) -->
+        <div class="controls">
+            <button class="control-btn pass-btn" id="passBtn">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <button class="control-btn info-btn" id="infoBtn">
+                <i class="fa-solid fa-info"></i>
+            </button>
+            <button class="control-btn buy-btn" id="buyBtn">
+                <i class="fa-solid fa-heart"></i>
+            </button>
+        </div>
+
+        <!-- Matches Modal (Hidden by default) -->
+        <div class="modal" id="matchesModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Your Portfolio Matches</h2>
+                    <button class="close-btn" id="closeMatchesBtn"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="modal-body" id="matchesList">
+                    <p class="empty-state">No matches yet. Keep swiping!</p>
+                    <!-- Matched companies will appear here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
